@@ -1,0 +1,62 @@
+{
+  "shiva": {
+    "name": "Lord Shiva",
+    "description": "The destroyer and transformer in the Hindu trinity. Known by 108 names including Mahadeva, Shankar, and Neelkanth.",
+    "tradition": "Hindu",
+    "associatedNames": ["shiv","shankar","rudra","ishaan","dhruv","neel","om"]
+  },
+  "vishnu": {
+    "name": "Lord Vishnu",
+    "description": "The preserver in the Hindu trinity. Known for his ten avatars and 108 sacred names.",
+    "tradition": "Hindu",
+    "associatedNames": ["krishna","reyansh","vivaan","vihaan","viraj"]
+  },
+  "krishna": {
+    "name": "Lord Krishna",
+    "description": "The eighth avatar of Vishnu, central figure of Mahabharata and Bhagavad Gita.",
+    "tradition": "Hindu",
+    "associatedNames": ["krishna","vivaan","neel","meera","radha"]
+  },
+  "ganesha": {
+    "name": "Lord Ganesha",
+    "description": "The remover of obstacles, patron of arts and sciences, and the god of beginnings.",
+    "tradition": "Hindu",
+    "associatedNames": ["ganesha","siddharth","dev"]
+  },
+  "lakshmi": {
+    "name": "Goddess Lakshmi",
+    "description": "The goddess of wealth, fortune, and prosperity. Consort of Lord Vishnu.",
+    "tradition": "Hindu",
+    "associatedNames": ["lakshmi","saanvi","priya","diya"]
+  },
+  "saraswati": {
+    "name": "Goddess Saraswati",
+    "description": "The goddess of knowledge, music, art, and learning.",
+    "tradition": "Hindu",
+    "associatedNames": ["saraswati","kavya","gayatri"]
+  },
+  "durga": {
+    "name": "Goddess Durga",
+    "description": "The warrior goddess, the fierce form of the mother goddess. Destroyer of evil.",
+    "tradition": "Hindu",
+    "associatedNames": ["devi","isha","anika","divya"]
+  },
+  "parvati": {
+    "name": "Goddess Parvati",
+    "description": "The goddess of fertility, love, and devotion. Consort of Lord Shiva.",
+    "tradition": "Hindu",
+    "associatedNames": ["parvati","gauri","ananya"]
+  },
+  "sita": {
+    "name": "Goddess Sita",
+    "description": "The consort of Lord Rama and an avatar of Goddess Lakshmi. Central figure of Ramayana.",
+    "tradition": "Hindu",
+    "associatedNames": ["sita"]
+  },
+  "radha": {
+    "name": "Radha",
+    "description": "The beloved of Lord Krishna, symbol of devotion and divine love.",
+    "tradition": "Hindu",
+    "associatedNames": ["radha","meera"]
+  }
+}
