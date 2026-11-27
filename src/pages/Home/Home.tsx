@@ -52,6 +52,7 @@ export default function Home() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
+          <span className={styles.heroEyebrow}>&#10047; Where little names begin big stories</span>
           <h1 className={styles.heroTitle}>
             A beautiful beginning<br />deserves a beautiful name.
           </h1>
@@ -73,6 +74,7 @@ export default function Home() {
       <section className={styles.section}>
         <div className="container">
           <div className={styles.sectionHeader}>
+            <span className={styles.sectionLabel}>Collections</span>
             <h2 className={styles.sectionTitle}>Explore Collections</h2>
             <p className={styles.sectionDesc}>Discover names by meaning, tradition, culture, and inspiration</p>
           </div>
@@ -96,6 +98,7 @@ export default function Home() {
         <section className={styles.section}>
           <div className="container">
             <div className={styles.sectionHeader}>
+              <span className={styles.sectionLabel}>Inspiration</span>
               <h2 className={styles.sectionTitle}>Today's Name Inspiration</h2>
               <p className={styles.sectionDesc}>Handpicked names from across cultures and traditions</p>
             </div>
@@ -120,6 +123,7 @@ export default function Home() {
       <section className={`${styles.section} ${styles.toolsSection}`}>
         <div className="container">
           <div className={styles.sectionHeader}>
+            <span className={styles.sectionLabel}>Tools</span>
             <h2 className={styles.sectionTitle}>Name Discovery Tools</h2>
             <p className={styles.sectionDesc}>Interactive tools to help you find the perfect name</p>
           </div>
@@ -141,6 +145,7 @@ export default function Home() {
       <section className={styles.section}>
         <div className="container">
           <div className={styles.sectionHeader}>
+            <span className={styles.sectionLabel}>Parenting</span>
             <h2 className={styles.sectionTitle}>Parenting & Baby Care</h2>
             <p className={styles.sectionDesc}>Expert guides for every stage of your parenting journey</p>
           </div>

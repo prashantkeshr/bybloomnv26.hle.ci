@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap');
 @import './variables.css';
 
 *, *::before, *::after {
@@ -15,12 +15,13 @@ html {
 body {
   font-family: var(--font-sans);
   font-size: var(--text-base);
-  line-height: 1.6;
+  line-height: var(--leading-normal);
   color: var(--color-text-primary);
   background-color: var(--color-bg-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   min-height: 100vh;
+  font-optical-sizing: auto;
 }
 
 #root {
@@ -34,7 +35,7 @@ a {
   text-decoration: none;
   transition: color var(--transition-fast);
 }
-a:hover { color: var(--color-text-primary); }
+a:hover { color: var(--color-accent-hover); }
 
 img, svg { display: block; max-width: 100%; }
 
@@ -44,18 +45,25 @@ button {
   border: none;
   background: none;
   font-size: inherit;
+  color: inherit;
 }
 
 input, select, textarea {
   font-family: inherit;
   font-size: inherit;
+  color: inherit;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-serif);
   color: var(--color-text-primary);
-  line-height: 1.2;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
 }
+
+h1 { font-size: clamp(2rem, 5vw, var(--text-5xl)); }
+h2 { font-size: clamp(1.5rem, 3.5vw, var(--text-4xl)); }
+h3 { font-size: var(--text-2xl); }
 
 ul, ol { list-style: none; }
 
@@ -67,6 +75,7 @@ ul, ol { list-style: none; }
 :focus-visible {
   outline: 2px solid var(--color-border-focus);
   outline-offset: 2px;
+  border-radius: var(--radius-sm);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -86,7 +95,7 @@ ul, ol { list-style: none; }
 }
 
 @media (min-width: 768px) {
-  .container { padding: 0 var(--space-6); }
+  .container { padding: 0 var(--space-8); }
 }
 
 .sr-only {
@@ -99,4 +108,23 @@ ul, ol { list-style: none; }
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border-width: 0;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
 }

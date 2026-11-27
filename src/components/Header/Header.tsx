@@ -5,15 +5,14 @@ import { useTheme } from '../../hooks/useTheme';
 import styles from './Header.module.css';
 
 const NAV_ITEMS = [
-  { path: '/names', label: 'Baby Names' },
-  { path: '/birth-panchang', label: 'Birth Panchang' },
-  { path: '/tools/name-generator', label: 'Name Generator' },
+  { path: '/names', label: 'Names' },
+  { path: '/birth-panchang', label: 'Panchang' },
+  { path: '/tools', label: 'Tools' },
   { path: '/parenting', label: 'Parenting' },
   { path: '/development', label: 'Development' },
   { path: '/activities', label: 'Activities' },
   { path: '/baby-products', label: 'Products' },
   { path: '/books', label: 'Books' },
-  { path: '/tools', label: 'Tools' },
 ];
 
 export default function Header() {
@@ -51,13 +50,13 @@ export default function Header() {
 
         <div className={styles.actions}>
           <Link to="/names/search" className={styles.iconBtn} aria-label="Search names">
-            <Search size={20} />
+            <Search size={18} />
           </Link>
           <Link to="/favorites" className={styles.iconBtn} aria-label="Favorites">
-            <Heart size={20} />
+            <Heart size={18} />
           </Link>
           <button onClick={cycleTheme} className={styles.iconBtn} aria-label={`Theme: ${theme}`}>
-            <ThemeIcon size={20} />
+            <ThemeIcon size={18} />
           </button>
           <button
             className={styles.menuBtn}
@@ -65,7 +64,7 @@ export default function Header() {
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={menuOpen}
           >
-            {menuOpen ? <X size={24} /> : <Menu size={24} />}
+            {menuOpen ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
       </div>
