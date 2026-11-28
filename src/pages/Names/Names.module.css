@@ -196,7 +196,7 @@
   font-size: var(--text-sm);
   transition: all var(--transition-fast);
 }
-.resetBtn:hover { border-color: var(--color-accent-primary); background: var(--color-bg-lavender); }
+.resetBtn:hover { border-color: var(--color-accent-primary); background: var(--color-bg-sage); }
 
 .loadMore {
   text-align: center;

@@ -9,7 +9,7 @@
   border: 1.5px solid var(--color-border); border-radius: var(--radius-xl);
   background: var(--color-bg-card); color: var(--color-text-tertiary); transition: border-color var(--transition-fast);
 }
-.searchInput:focus-within { border-color: var(--color-accent-primary); box-shadow: 0 0 0 3px rgba(124, 106, 160, 0.12); }
+.searchInput:focus-within { border-color: var(--color-accent-primary); box-shadow: 0 0 0 3px rgba(48, 70, 61, 0.12); }
 .input { flex: 1; border: none; outline: none; background: transparent; color: var(--color-text-primary); font-size: var(--text-base); }
 
 .suggestions {

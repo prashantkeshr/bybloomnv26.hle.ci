@@ -52,9 +52,9 @@
   display: flex; align-items: center; gap: var(--space-2); padding: var(--space-3) var(--space-8);
   background: var(--color-accent-primary); color: var(--color-text-inverse);
   border-radius: var(--radius-full); font-weight: 600; font-size: var(--text-lg);
-  transition: all var(--transition-fast); box-shadow: 0 1px 3px rgba(124, 106, 160, 0.3);
+  transition: all var(--transition-fast); box-shadow: 0 1px 3px rgba(48, 70, 61, 0.3);
 }
-.spinBtn:hover { background: var(--color-accent-hover); transform: scale(1.05); box-shadow: 0 4px 12px rgba(124, 106, 160, 0.3); }
+.spinBtn:hover { background: var(--color-accent-hover); transform: scale(1.05); box-shadow: 0 4px 12px rgba(48, 70, 61, 0.3); }
 
 .history { margin-top: var(--space-12); }
 .historyTitle { font-family: var(--font-serif); font-size: var(--text-lg); margin-bottom: var(--space-4); text-align: center; letter-spacing: var(--tracking-tight); }

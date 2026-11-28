@@ -1,7 +1,7 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Sparkles, Star, Globe, Baby, Heart, Search as SearchIcon, Flower2, ArrowRight, Compass } from 'lucide-react';
+import { Sparkles, Star, Globe, Baby, Heart, Search as SearchIcon, Flower2, ArrowRight, Compass, Moon } from 'lucide-react';
 import SearchBar from '../../components/Search/SearchBar';
 import NameCard from '../../components/NameCard/NameCard';
 import { useFavorites } from '../../hooks/useFavorites';
@@ -25,10 +25,28 @@ const TOOLS = [
   { title: 'Compare Names', desc: 'Compare up to 5 names side by side', to: '/tools/name-compare', icon: <SearchIcon size={22} /> },
 ];
 
+const PANCHANG_FEATURES = [
+  { symbol: 'ॐ', label: 'Nakshatra & Rashi based on birth time' },
+  { symbol: '☉', label: 'Auspicious naming letters (Akshar)' },
+  { symbol: '☽', label: 'Tithi, Karana & Yoga calculations' },
+  { symbol: '✦', label: 'Complete birth chart & traditions' },
+];
+
+function generateStars(count: number) {
+  return Array.from({ length: count }, (_, i) => ({
+    id: i,
+    left: `${Math.random() * 100}%`,
+    top: `${Math.random() * 100}%`,
+    delay: `${Math.random() * 4}s`,
+    size: `${1 + Math.random() * 2}px`,
+  }));
+}
+
 export default function Home() {
   const [featured, setFeatured] = useState<BabyName[]>([]);
   const [loaded, setLoaded] = useState(false);
   const { toggleFavorite, isFavorite } = useFavorites();
+  const stars = useMemo(() => generateStars(40), []);
 
   useEffect(() => {
     loadNames().then(() => {
@@ -52,20 +70,21 @@ export default function Home() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          <span className={styles.heroEyebrow}>&#10047; Where little names begin big stories</span>
+          <span className={styles.heroEyebrow}>&#10047; Rooted in tradition, blooming with meaning</span>
           <h1 className={styles.heroTitle}>
-            A beautiful beginning<br />deserves a beautiful name.
+            Every name carries<br />a sacred story.
           </h1>
           <p className={styles.heroSubtitle}>
-            Explore meaningful baby names, discover your baby's birth traditions, find inspiration and prepare for the journey of parenthood.
+            Discover meaningful baby names rooted in Indian heritage and global cultures.
+            Explore birth traditions, Panchang wisdom, and the journey of parenthood.
           </p>
           <div className={styles.heroSearch}>
             <SearchBar large placeholder="Search names, meanings, origins, cultures..." />
           </div>
           <div className={styles.heroActions}>
-            <Link to="/names" className={styles.btnPrimary}>Discover Baby Names</Link>
-            <Link to="/birth-panchang" className={styles.btnSecondary}>Create Birth Panchang</Link>
-            <Link to="/parenting" className={styles.btnSecondary}>Explore Parenting</Link>
+            <Link to="/names" className={styles.btnPrimary}>Explore Names <ArrowRight size={16} /></Link>
+            <Link to="/birth-panchang" className={styles.btnSecondary}>Birth Panchang</Link>
+            <Link to="/parenting" className={styles.btnSecondary}>Parenting Guide</Link>
           </div>
         </motion.div>
       </section>
@@ -119,6 +138,51 @@ export default function Home() {
         </section>
       )}
 
+      {/* Panchang Cosmic Showcase */}
+      <section className={`${styles.section} ${styles.panchangSection}`}>
+        <div className={styles.panchangBg}>
+          {stars.map(s => (
+            <div
+              key={s.id}
+              className={styles.panchangStar}
+              style={{ left: s.left, top: s.top, animationDelay: s.delay, width: s.size, height: s.size }}
+            />
+          ))}
+        </div>
+        <div className="container">
+          <div className={styles.sectionHeader}>
+            <span className={styles.sectionLabel}>Panchang</span>
+            <h2 className={styles.sectionTitle}>Birth Panchang & Cosmic Wisdom</h2>
+            <p className={styles.sectionDesc}>Ancient Vedic traditions meet precise astronomical calculations</p>
+          </div>
+          <div className={styles.panchangInner}>
+            <div className={styles.panchangText}>
+              <h3>Discover Your Baby's Cosmic Identity</h3>
+              <p>
+                Enter your baby's birth details to unlock their Nakshatra, Rashi, auspicious naming
+                letters, and a complete Panchang report rooted in Vedic tradition.
+              </p>
+              <div className={styles.panchangFeatures}>
+                {PANCHANG_FEATURES.map(f => (
+                  <div key={f.label} className={styles.panchangFeature}>
+                    <span>{f.symbol}</span>
+                    {f.label}
+                  </div>
+                ))}
+              </div>
+              <div>
+                <Link to="/birth-panchang" className={styles.btnCosmic}>
+                  <Moon size={16} /> Create Birth Panchang
+                </Link>
+              </div>
+            </div>
+            <div className={styles.panchangVisual}>
+              <div className={styles.moonVisual} />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Tools */}
       <section className={`${styles.section} ${styles.toolsSection}`}>
         <div className="container">
@@ -151,7 +215,7 @@ export default function Home() {
           </div>
           <div className={styles.parentingGrid}>
             <Link to="/parenting/pregnancy" className={styles.parentingCard}>
-              <span className={styles.parentingEmoji}>&#128118;</span>
+              <span className={styles.parentingEmoji}>&#129328;</span>
               <h3>Pregnancy Preparation</h3>
               <p>Get ready for your new arrival</p>
             </Link>

@@ -35,7 +35,7 @@
   width: 32px;
   height: 32px;
   border-radius: var(--radius-md);
-  background: linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-rose));
+  background: var(--color-accent-primary);
   color: var(--color-text-inverse);
   font-size: 1rem;
 }
