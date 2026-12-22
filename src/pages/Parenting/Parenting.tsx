@@ -15,6 +15,7 @@ export default function Parenting() {
     <ContentPage
       title="Parenting Hub"
       subtitle="Evidence-based guides for every stage of your parenting journey"
+      metaDescription="Expert parenting guides covering pregnancy preparation, newborn care, baby safety, sleep routines, feeding, and parent wellbeing. Evidence-based advice from BabyBloom."
       intro="From pregnancy preparation to newborn care, our comprehensive guides are sourced from pediatric associations, WHO, and established parenting research."
       cards={cards}
     />

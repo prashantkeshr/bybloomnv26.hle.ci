@@ -96,12 +96,26 @@
   flex: 1;
 }
 
+.nameRow {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
 .name {
   font-family: var(--font-serif);
   font-size: var(--text-2xl);
   color: var(--color-text-primary);
   line-height: var(--leading-snug);
   letter-spacing: var(--tracking-tight);
+}
+
+.nativeScript {
+  font-family: var(--font-devanagari), serif;
+  font-size: var(--text-lg);
+  color: var(--color-text-tertiary);
+  opacity: 0.6;
+  line-height: 1;
 }
 
 .pronunciation {

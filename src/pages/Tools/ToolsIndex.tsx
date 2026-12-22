@@ -14,8 +14,9 @@ const cards = [
 export default function ToolsIndex() {
   return (
     <ContentPage
-      title="Discovery Tools"
+      title="Baby Name Discovery Tools"
       subtitle="Interactive tools to help you find the perfect name and prepare for parenthood"
+      metaDescription="Free baby name tools: name generator, name roulette, name comparison, sibling name matcher, and baby checklists. Find the perfect name with BabyBloom."
       cards={cards}
     />
   );

@@ -12,8 +12,9 @@ const cards = [
 export default function Activities() {
   return (
     <ContentPage
-      title="Baby Activities"
+      title="Baby Activities & Play Ideas"
       subtitle="Fun, age-appropriate activities for every stage of development"
+      metaDescription="Age-appropriate baby activities: sensory play, music, reading, outdoor fun, creative projects, and movement exercises. Support your baby's development through play."
       intro="Play is how babies learn about the world. These activities support development while creating joyful moments for you and your child."
       cards={cards}
     />

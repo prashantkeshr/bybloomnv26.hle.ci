@@ -1,8 +1,10 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, Heart, Copy, Share2, GitCompareArrows } from 'lucide-react';
 import NameCard from '../../components/NameCard/NameCard';
+import PageMeta from '../../components/SEO/PageMeta';
+import JsonLd from '../../components/SEO/JsonLd';
 import { useFavorites } from '../../hooks/useFavorites';
 import { loadNames, getNameById, getRelatedNames } from '../../search/nameSearch';
 import type { BabyName } from '../../types';
@@ -24,6 +26,37 @@ export default function NameDetail() {
     });
   }, [nameId]);
 
+  const genderLabel = name
+    ? (name.gender.includes('boy') && name.gender.includes('girl') ? 'Unisex' : name.gender.includes('boy') ? 'Boy' : 'Girl')
+    : '';
+
+  const nameLd = useMemo(() => {
+    if (!name) return null;
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: `${name.name} — Baby Name Meaning, Origin & Details`,
+      description: `${name.name} is a ${name.origin.join('/')} baby ${genderLabel.toLowerCase()} name meaning ${name.meaning.join(', ')}.`,
+      author: { '@type': 'Organization', name: 'BabyBloom', url: 'https://babybloom.hle.co.in' },
+      publisher: { '@type': 'Organization', name: 'BabyBloom' },
+      mainEntityOfPage: `https://babybloom.hle.co.in/names/${name.id}`,
+      inLanguage: 'en',
+    };
+  }, [name, genderLabel]);
+
+  const breadcrumbLd = useMemo(() => {
+    if (!name) return null;
+    return {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://babybloom.hle.co.in/' },
+        { '@type': 'ListItem', position: 2, name: 'Baby Names', item: 'https://babybloom.hle.co.in/names' },
+        { '@type': 'ListItem', position: 3, name: name.name, item: `https://babybloom.hle.co.in/names/${name.id}` },
+      ],
+    };
+  }, [name]);
+
   if (loading) {
     return (
       <div className={styles.page}>
@@ -37,6 +70,7 @@ export default function NameDetail() {
   if (!name) {
     return (
       <div className={styles.page}>
+        <PageMeta title="Name Not Found" description="The requested baby name was not found on BabyBloom." />
         <div className="container">
           <div className={styles.empty}>
             <p>Name not found.</p>
@@ -46,9 +80,6 @@ export default function NameDetail() {
       </div>
     );
   }
-
-  const genderLabel = name.gender.includes('boy') && name.gender.includes('girl') ? 'Unisex' :
-    name.gender.includes('boy') ? 'Boy' : 'Girl';
 
   const handleCopy = () => navigator.clipboard?.writeText(name.name);
   const handleShare = () => {
@@ -61,6 +92,14 @@ export default function NameDetail() {
 
   return (
     <div className={styles.detailPage}>
+      <PageMeta
+        title={`${name.name} — Meaning, Origin & Baby Name Details`}
+        description={`${name.name} is a ${name.origin.join('/')} ${genderLabel.toLowerCase()} name meaning "${name.meaning.join(', ')}". Explore pronunciation, scripts, variants, and similar names on BabyBloom.`}
+        canonical={`/names/${name.id}`}
+        type="article"
+      />
+      {nameLd && <JsonLd data={nameLd} />}
+      {breadcrumbLd && <JsonLd data={breadcrumbLd} />}
       <div className="container">
         <Link to="/names" className={styles.backLink}><ArrowLeft size={16} /> Back to names</Link>
 

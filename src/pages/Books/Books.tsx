@@ -12,8 +12,9 @@ const cards = [
 export default function Books() {
   return (
     <ContentPage
-      title="Books & Resources"
+      title="Parenting Books & Resources"
       subtitle="Curated reading recommendations for every stage of parenthood"
+      metaDescription="Best parenting books: newborn care, baby development, pregnancy guides, activity books, and free resources from WHO and UNICEF. Expert recommendations for parents."
       intro="Our book recommendations come from established publishers, pediatric experts, and trusted parenting authors. Free resources are sourced from official health organizations and public domain."
       cards={cards}
     />

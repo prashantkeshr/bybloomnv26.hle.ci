@@ -14,8 +14,9 @@ const cards = [
 export default function Products() {
   return (
     <ContentPage
-      title="Baby Products"
+      title="Baby Products & Buying Guides"
       subtitle="Essential product guides and recommendations for your growing family"
+      metaDescription="Expert baby product guides: nursery essentials, feeding products, toys, clothing, safety gear, and travel accessories. Curated recommendations for new parents."
       intro="We research and curate product recommendations based on safety, quality, and genuine usefulness. Product links may include affiliate links, which are always clearly disclosed."
       cards={cards}
     />

@@ -1,6 +1,7 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
+import PageMeta from '../SEO/PageMeta';
 import styles from './ContentPage.module.css';
 
 interface Card {
@@ -16,11 +17,18 @@ interface Props {
   subtitle: string;
   cards: Card[];
   intro?: string;
+  metaDescription?: string;
 }
 
-export default function ContentPage({ title, subtitle, cards, intro }: Props) {
+export default function ContentPage({ title, subtitle, cards, intro, metaDescription }: Props) {
+  const location = useLocation();
   return (
     <div className={styles.page}>
+      <PageMeta
+        title={title}
+        description={metaDescription || subtitle}
+        canonical={location.pathname}
+      />
       <div className="container">
         <motion.div className={styles.header} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
           <h1 className={styles.title}>{title}</h1>

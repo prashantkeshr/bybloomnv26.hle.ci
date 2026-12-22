@@ -14,8 +14,9 @@ const cards = [
 export default function Development() {
   return (
     <ContentPage
-      title="Baby Development"
+      title="Baby Development Milestones"
       subtitle="Age-by-age developmental milestones and growth guides"
+      metaDescription="Track your baby's development from newborn to 5 years. Age-by-age milestones for motor skills, language, social, and cognitive growth based on pediatric research."
       intro="Every child develops at their own pace. These guides offer general milestones based on pediatric research — not fixed deadlines. Consult your pediatrician if you have concerns."
       cards={cards}
     />

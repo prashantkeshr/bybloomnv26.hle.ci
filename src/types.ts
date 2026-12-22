@@ -19,6 +19,7 @@ export interface BabyName {
 export interface NameFilters {
   gender?: string;
   origin?: string;
+  origins?: string[];
   startsWith?: string;
   endsWith?: string;
   minLength?: number;

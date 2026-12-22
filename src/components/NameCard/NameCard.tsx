@@ -62,12 +62,17 @@ export default function NameCard({ name, isFavorite, onToggleFavorite, compact }
       </div>
 
       <Link to={`/names/${name.id}`} className={styles.body}>
-        <h3 className={styles.name}>{name.name}</h3>
+        <div className={styles.nameRow}>
+          <h3 className={styles.name}>{name.name}</h3>
+          {Object.values(name.transliterations)[0] && (
+            <span className={styles.nativeScript}>{Object.values(name.transliterations)[0]}</span>
+          )}
+        </div>
         {name.pronunciation && <p className={styles.pronunciation}>{name.pronunciation}</p>}
         <p className={styles.meaning}>{name.meaning.join(', ')}</p>
         <div className={styles.meta}>
           <span>{name.origin.join(', ')}</span>
-          {name.languages.length > 0 && <span>{name.languages[0]}</span>}
+          {name.religions.length > 0 && <span>{name.religions[0]}</span>}
         </div>
       </Link>
 

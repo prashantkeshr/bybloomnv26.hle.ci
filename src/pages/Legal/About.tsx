@@ -1,9 +1,15 @@
 import { motion } from 'framer-motion';
+import PageMeta from '../../components/SEO/PageMeta';
 import styles from './Legal.module.css';
 
 export default function About() {
   return (
     <div className={styles.page}>
+      <PageMeta
+        title="About BabyBloom"
+        description="BabyBloom is a comprehensive digital platform for discovering meaningful baby names, exploring cultural heritage, understanding birth traditions, and preparing for parenthood."
+        canonical="/about"
+      />
       <div className="container">
         <motion.div className={styles.content} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
           <h1 className={styles.title}>About BabyBloom</h1>

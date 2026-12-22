@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Calendar, MapPin, Clock, Star, Info } from 'lucide-react';
+import PageMeta from '../../components/SEO/PageMeta';
 import styles from './Panchang.module.css';
 import nakshatrasData from '../../data/nakshatras/nakshatras.json';
 import type { Nakshatra } from '../../types';
@@ -35,6 +36,11 @@ export default function BirthPanchang() {
 
   return (
     <div className={styles.page}>
+      <PageMeta
+        title="Baby Birth Panchang — Nakshatra, Rashi & Vedic Birth Chart"
+        description="Generate your baby's birth Panchang with Nakshatra, Rashi, Tithi, auspicious naming letters, and Vedic traditions. Free birth chart calculator based on ancient Indian astrology."
+        canonical="/birth-panchang"
+      />
       <div className="container">
         <motion.div className={styles.header} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}>
           <h1 className={styles.title}>Baby Birth Panchang</h1>

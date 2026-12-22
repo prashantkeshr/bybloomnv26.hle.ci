@@ -4,6 +4,8 @@ import { motion } from 'framer-motion';
 import { Sparkles, Star, Globe, Baby, Heart, Search as SearchIcon, Flower2, ArrowRight, Compass, Moon } from 'lucide-react';
 import SearchBar from '../../components/Search/SearchBar';
 import NameCard from '../../components/NameCard/NameCard';
+import PageMeta from '../../components/SEO/PageMeta';
+import JsonLd from '../../components/SEO/JsonLd';
 import { useFavorites } from '../../hooks/useFavorites';
 import { loadNames, getRandomNames } from '../../search/nameSearch';
 import type { BabyName } from '../../types';
@@ -55,8 +57,27 @@ export default function Home() {
     });
   }, []);
 
+  const homeLd = useMemo(() => ({
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'BabyBloom',
+    url: 'https://babybloom.hle.co.in',
+    description: 'Discover meaningful baby names rooted in Indian heritage and global cultures. Explore birth traditions, Panchang wisdom, and the journey of parenthood.',
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: 'https://babybloom.hle.co.in/names/search?q={search_term_string}',
+      'query-input': 'required name=search_term_string',
+    },
+  }), []);
+
   return (
     <div className={styles.page}>
+      <PageMeta
+        title="BabyBloom — Meaningful Baby Names, Birth Panchang & Parenting Wisdom"
+        description="Discover 1000+ baby names from Indian, Arabic, Japanese, Chinese, Korean, African and global cultures. Explore birth Panchang, name meanings, origins, and parenting guides."
+        canonical="/"
+      />
+      <JsonLd data={homeLd} />
       {/* Hero */}
       <section className={styles.hero}>
         <div className={styles.heroBg}>
